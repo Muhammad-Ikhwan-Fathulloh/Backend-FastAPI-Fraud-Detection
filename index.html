@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" name="teks" id="input_teks">
+    <button id="button_teks">Prediksi</button>
+    <p id="result"></p>
+</body>
+<script>
+    const input_teks = document.getElementById("input_teks")
+    const button_teks = document.getElementById("button_teks")
+    const result_teks = document.getElementById("result")
+    button_teks.addEventListener("click", async function() {
+        const response = await fetch('http://localhost:5000/predict', {
+            method: 'POST', // Specify the method
+            headers: {
+                'Content-Type': 'application/json' // Inform the server the body is JSON
+            },
+            body: JSON.stringify({
+                teks: input_teks.value
+            }) // Convert the JavaScript object to a JSON string
+        });
+        const result = await response.json();
+        console.log(result.label)
+        result_teks.innerText = result.label
+    })
+</script>
+</html>
